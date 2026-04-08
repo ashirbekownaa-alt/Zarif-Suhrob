@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Zarif&Suhrob | Мужская одежда</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Montserrat', system-ui, sans-serif;
+            background-color: #F8F9FA;
+            color: #212529;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* HEADER (sticky) */
+        .header {
+            position: sticky;
+            top: 0;
+            background-color: rgba(248, 249, 250, 0.96);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            z-index: 100;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            color: #1E3A5F;
+        }
+        .logo span {
+            color: #C5A059;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #2c3e44;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover {
+            color: #C5A059;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: #1E3A5F;
+            transition: transform 0.2s;
+        }
+        .cart-icon:hover {
+            transform: scale(1.05);
+            color: #C5A059;
+        }
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -12px;
+            background: #C5A059;
+            color: #212529;
+            font-size: 0.7rem;
+            font-weight: bold;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(120deg, rgba(30,58,95,0.85), rgba(197,160,89,0.7)), url('https://images.unsplash.com/photo-1617137968427-85924c800c4a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+        .hero-content {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .hero h1 {
+            font-size: 3.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: -0.5px;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        .btn-primary {
+            background-color: #C5A059;
+            border: none;
+            padding: 12px 32px;
+            font-weight: 600;
+            font-size: 1rem;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            color: #212529;
+            display: inline-block;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+        .btn-primary:hover {
+            background-color: #b38f40;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Section titles */
+        .section-title {
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 2rem 0 1rem;
+            color: #1E3A5F;
+            border-left: 5px solid #C5A059;
+            padding-left: 20px;
+        }
+
+        /* FILTER BAR */
+        .filter-bar {
+            background: white;
+            border-radius: 20px;
+            padding: 20px 24px;
+            margin: 30px 0 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+        .filter-categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .filter-btn {
+            background: #e9ecef;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #212529;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: #C5A059;
+            color: #1E2A2F;
+        }
+        .price-filter {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            background: #f1f3f5;
+            padding: 6px 18px;
+            border-radius: 40px;
+        }
+        .price-filter label {
+            font-weight: 500;
+        }
+        .price-value {
+            background: white;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-weight: 600;
+            color: #C5A059;
+        }
+
+        /* CATALOG GRID */
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 32px;
+            margin: 40px 0 60px;
+        }
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: transform 0.25s ease, box-shadow 0.3s;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.12);
+        }
+        .product-img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+        .product-card:hover .product-img {
+            transform: scale(1.02);
+        }
+        .product-info {
+            padding: 1.2rem;
+        }
+        .product-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 6px;
+        }
+        .product-price {
+            font-weight: 600;
+            color: #C5A059;
+            font-size: 1.2rem;
+            margin: 8px 0;
+        }
+        .btn-cart {
+            background: #1E3A5F;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 10px;
+            border-radius: 40px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .btn-cart:hover {
+            background: #C5A059;
+            color: #212529;
+        }
+
+        /* MODAL */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(4px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-container {
+            background: white;
+            max-width: 550px;
+            width: 90%;
+            border-radius: 28px;
+            padding: 28px;
+            position: relative;
+            animation: fadeUp 0.25s;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+        .close-modal {
+            position: absolute;
+            top: 18px; right: 22px;
+            font-size: 1.6rem;
+            cursor: pointer;
+            color: #888;
+        }
+        .modal-img {
+            width: 100%;
+            max-height: 260px;
+            object-fit: cover;
+            border-radius: 18px;
+            margin-bottom: 18px;
+        }
+        .modal-size select, .modal-qty input {
+            padding: 10px;
+            border-radius: 30px;
+            border: 1px solid #ced4da;
+            margin: 8px 0 12px;
+            width: 100%;
+        }
+        .add-to-cart-modal {
+            background: #C5A059;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 40px;
+            font-weight: bold;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+
+        /* CART DRAWER */
+        .cart-drawer-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.4);
+            visibility: hidden;
+            opacity: 0;
+            transition: visibility 0.2s, opacity 0.2s;
+            z-index: 1100;
+        }
+        .cart-drawer {
+            position: fixed;
+            right: 0; top: 0;
+            width: 420px;
+            max-width: 90vw;
+            height: 100%;
+            background: white;
+            box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            z-index: 1101;
+        }
+        .cart-drawer-overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+        .cart-drawer-overlay.active .cart-drawer {
+            transform: translateX(0);
+        }
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 16px;
+        }
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            margin: 20px 0;
+        }
+        .cart-item {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #f0f0f0;
+            padding-bottom: 12px;
+        }
+        .cart-item-img {
+            width: 60px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+        .cart-item-details {
+            flex: 1;
+        }
+        .cart-item-name {
+            font-weight: 600;
+        }
+        .cart-item-price {
+            color: #C5A059;
+        }
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 6px;
+        }
+        .qty-btn {
+            background: #e9ecef;
+            border: none;
+            width: 28px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .remove-item {
+            color: #b91c1c;
+            cursor: pointer;
+            background: none;
+            border: none;
+            margin-left: 8px;
+        }
+        .cart-total {
+            font-size: 1.4rem;
+            font-weight: bold;
+            border-top: 2px solid #ddd;
+            padding-top: 16px;
+            text-align: right;
+        }
+        .checkout-btn {
+            background: #1E3A5F;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 50px;
+            margin-top: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* FOOTER */
+        .footer {
+            background: #eef2f5;
+            margin-top: 60px;
+            padding: 48px 0 24px;
+        }
+        .footer-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+        }
+        .social i {
+            font-size: 1.5rem;
+            margin-right: 20px;
+            color: #1E3A5F;
+            transition: 0.2s;
+        }
+        .social i:hover {
+            color: #C5A059;
+        }
+        .subscribe-form {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 15px 0;
+        }
+        .subscribe-form input {
+            padding: 12px;
+            border-radius: 50px;
+            border: 1px solid #ccc;
+            flex: 1;
+        }
+        .btn-subscribe {
+            background: #C5A059;
+            border: none;
+            padding: 0 22px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .copyright {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 0.8rem;
+            color: #5a6e7a;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { gap: 1rem; }
+            .hero h1 { font-size: 2.2rem; }
+            .filter-bar { flex-direction: column; align-items: stretch; }
+        }
+        @media (max-width: 576px) {
+            .container { padding: 0 16px; }
+            .nav-bar { flex-direction: column; text-align: center; }
+            .nav-links { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="container nav-bar">
+        <div class="logo">Zarif<span>&</span>Suhrob</div>
+        <ul class="nav-links">
+            <li><a href="#hero">Главная</a></li>
+            <li><a href="#catalog">Каталог</a></li>
+            <li><a href="#footer">О нас</a></li>
+            <li><a href="#footer">Контакты</a></li>
+        </ul>
+        <div class="cart-icon" id="cartIcon">
+            <i class="fas fa-shopping-bag"></i>
+            <span class="cart-count" id="cartCount">0</span>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <h1>Элегантность вне времени.<br>Zarif&Suhrob</h1>
+            <p>Классика и современный стиль для уверенных мужчин</p>
+            <button class="btn-primary" id="scrollToCatalog">Смотреть коллекцию</button>
+        </div>
+    </section>
+
+    <div class="container" id="catalog">
+        <h2 class="section-title">Наша коллекция</h2>
+        <!-- Фильтры -->
+        <div class="filter-bar">
+            <div class="filter-categories" id="filterCategories">
+                <button data-cat="all" class="filter-btn active">Всё</button>
+                <button data-cat="Рубашки" class="filter-btn">Рубашки</button>
+                <button data-cat="Пиджаки" class="filter-btn">Пиджаки</button>
+                <button data-cat="Брюки" class="filter-btn">Брюки</button>
+                <button data-cat="Аксессуары" class="filter-btn">Аксессуары</button>
+            </div>
+            <div class="price-filter">
+                <label>Макс. цена: $<span id="priceValue">200</span></label>
+                <input type="range" id="priceRange" min="0" max="200" value="200" step="1">
+            </div>
+        </div>
+
+        <!-- Каталог сетка -->
+        <div class="catalog-grid" id="catalogGrid"></div>
+    </div>
+</main>
+
+<footer class="footer" id="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <h4>Zarif&Suhrob</h4>
+                <p>Премиум мужская одежда<br>для настоящего стиля</p>
+                <div class="social">
+                    <i class="fab fa-instagram"></i>
+                    <i class="fab fa-telegram"></i>
+                    <i class="fab fa-facebook"></i>
+                </div>
+            </div>
+            <div>
+                <h4>Контакты</h4>
+                <p><i class="fas fa-envelope"></i> hello@zarif-suhrob.com</p>
+                <p><i class="fas fa-phone-alt"></i> +998 (90) 123-45-67</p>
+            </div>
+            <div>
+                <h4>Подписка на новости</h4>
+                <form id="newsletterForm" class="subscribe-form">
+                    <input type="email" id="newsEmail" placeholder="Ваш e-mail" required>
+                    <button type="submit" class="btn-subscribe">Подписаться</button>
+                </form>
+                <p>Скидка 10% на первый заказ</p>
+            </div>
+        </div>
+        <div class="copyright">© 2025 Zarif&Suhrob. Все права защищены.</div>
+    </div>
+</footer>
+
+<!-- Модальное окно товара -->
+<div id="productModal" class="modal-overlay">
+    <div class="modal-container">
+        <span class="close-modal">&times;</span>
+        <img id="modalImg" class="modal-img" alt="товар">
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc" style="margin: 12px 0;"></p>
+        <p><strong id="modalPrice"></strong></p>
+        <div class="modal-size">
+            <label>Размер:</label>
+            <select id="modalSize"></select>
+        </div>
+        <div class="modal-qty">
+            <label>Количество:</label>
+            <input type="number" id="modalQty" min="1" value="1">
+        </div>
+        <button id="modalAddToCart" class="add-to-cart-modal">Добавить в корзину</button>
+    </div>
+</div>
+
+<!-- Боковая корзина -->
+<div id="cartDrawerOverlay" class="cart-drawer-overlay">
+    <div class="cart-drawer">
+        <div class="cart-header">
+            <h3>Корзина</h3>
+            <i class="fas fa-times" id="closeCart" style="cursor:pointer; font-size:1.4rem;"></i>
+        </div>
+        <div id="cartItemsList" class="cart-items"></div>
+        <div class="cart-total" id="cartTotalPrice">0 $</div>
+        <button id="checkoutBtn" class="checkout-btn">Оформить заказ</button>
+    </div>
+</div>
+
+<script>
+    // ----- ТОВАРЫ (каталог) -----
+    const products = [
+        { id: 1, name: "Классическая рубашка", price: 49.99, category: "Рубашки", description: "Итальянский хлопок, идеальный крой. Подходит для офиса и вечера.", image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=400&h=500&fit=crop", sizes: ["S","M","L","XL"] },
+        { id: 2, name: "Льняной пиджак", price: 129.99, category: "Пиджаки", description: "Дышащий лён, натуральные оттенки. Свободный силуэт.", image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=400&h=500&fit=crop", sizes: ["M","L","XL"] },
+        { id: 3, name: "Прямые брюки чинос", price: 79.99, category: "Брюки", description: "Эластичная ткань, классический фасон.", image: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=400&h=500&fit=crop", sizes: ["S","M","L","XL"] },
+        { id: 4, name: "Шелковый галстук", price: 29.99, category: "Аксессуары", description: "Натуральный шёлк, благородный блеск.", image: "https://images.unsplash.com/photo-1589756823695-278bc923f962?w=400&h=500&fit=crop", sizes: ["One Size"] },
+        { id: 5, name: "Повседневная рубашка поло", price: 39.99, category: "Рубашки", description: "Хлопковый пике, современный покрой.", image: "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=400&h=500&fit=crop", sizes: ["S","M","L","XL"] },
+        { id: 6, name: "Двубортный пиджак", price: 159.99, category: "Пиджаки", description: "Шерстяная смесь, классическая элегантность.", image: "https://images.unsplash.com/photo-1594938291221-94f18cbb5660?w=400&h=500&fit=crop", sizes: ["M","L","XL"] }
+    ];
+
+    // Корзина: массив { id, size, quantity, name, price, image }
+    let cart = [];
+
+    // Фильтры состояние
+    let activeCategory = "all";
+    let maxPrice = 200;
+
+    // DOM элементы
+    const catalogGrid = document.getElementById("catalogGrid");
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const priceRange = document.getElementById("priceRange");
+    const priceValueSpan = document.getElementById("priceValue");
+    const cartCountSpan = document.getElementById("cartCount");
+    const cartIcon = document.getElementById("cartIcon");
+    const cartDrawerOverlay = document.getElementById("cartDrawerOverlay");
+    const closeCartBtn = document.getElementById("closeCart");
+    const cartItemsList = document.getElementById("cartItemsList");
+    const cartTotalPriceSpan = document.getElementById("cartTotalPrice");
+    const checkoutBtn = document.getElementById("checkoutBtn");
+    const modalOverlay = document.getElementById("productModal");
+    const closeModalBtn = document.querySelector(".close-modal");
+    const modalAddBtn = document.getElementById("modalAddToCart");
+    let currentModalProduct = null;
+
+    // ---------- FUNCTIONS ----------
+    function saveCartToLocal() {
+        localStorage.setItem("zarifCart", JSON.stringify(cart));
+    }
+
+    function loadCart() {
+        const saved = localStorage.getItem("zarifCart");
+        if(saved) {
+            cart = JSON.parse(saved);
+        } else {
+            cart = [];
+        }
+        updateCartUI();
+    }
+
+    function updateCartCounter() {
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        cartCountSpan.innerText = totalItems;
+    }
+
+    function renderCartItems() {
+        if(!cartItemsList) return;
+        if(cart.length === 0) {
+            cartItemsList.innerHTML = `<div style="text-align:center; padding:20px;">Корзина пуста</div>`;
+            cartTotalPriceSpan.innerText = "0 $";
+            return;
+        }
+        let total = 0;
+        cartItemsList.innerHTML = "";
+        cart.forEach((item, idx) => {
+            const itemTotal = item.price * item.quantity;
+            total += itemTotal;
+            const cartItemDiv = document.createElement("div");
+            cartItemDiv.className = "cart-item";
+            cartItemDiv.innerHTML = `
+                <img class="cart-item-img" src="${item.image}" alt="${item.name}">
+                <div class="cart-item-details">
+                    <div class="cart-item-name">${item.name} (${item.size})</div>
+                    <div class="cart-item-price">$${item.price.toFixed(2)}</div>
+                    <div class="cart-item-actions">
+                        <button class="qty-btn" data-idx="${idx}" data-delta="-1">-</button>
+                        <span>${item.quantity}</span>
+                        <button class="qty-btn" data-idx="${idx}" data-delta="1">+</button>
+                        <button class="remove-item" data-idx="${idx}"><i class="fas fa-trash-alt"></i></button>
+                    </div>
+                    <div>$${itemTotal.toFixed(2)}</div>
+                </div>
+            `;
+            cartItemsList.appendChild(cartItemDiv);
+        });
+        cartTotalPriceSpan.innerText = total.toFixed(2) + " $";
+
+        // Обработчики для кнопок корзины (делегирование)
+        document.querySelectorAll(".qty-btn").forEach(btn => {
+            btn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                const idx = parseInt(btn.dataset.idx);
+                const delta = parseInt(btn.dataset.delta);
+                if(!isNaN(idx) && cart[idx]) {
+                    let newQty = cart[idx].quantity + delta;
+                    if(newQty <= 0) {
+                        cart.splice(idx,1);
+                    } else {
+                        cart[idx].quantity = newQty;
+                    }
+                    saveCartToLocal();
+                    updateCartUI();
+                }
+            });
+        });
+        document.querySelectorAll(".remove-item").forEach(btn => {
+            btn.addEventListener("click", (e) => {
+                const idx = parseInt(btn.dataset.idx);
+                if(!isNaN(idx)) {
+                    cart.splice(idx,1);
+                    saveCartToLocal();
+                    updateCartUI();
+                }
+            });
+        });
+    }
+
+    function updateCartUI() {
+        renderCartItems();
+        updateCartCounter();
+        saveCartToLocal();
+    }
+
+    function addToCart(product, size, quantity) {
+        const existingIndex = cart.findIndex(item => item.id === product.id && item.size === size);
+        if(existingIndex !== -1) {
+            cart[existingIndex].quantity += quantity;
+        } else {
+            cart.push({
+                id: product.id,
+                size: size,
+                quantity: quantity,
+                name: product.name,
+                price: product.price,
+                image: product.image
+            });
+        }
+        updateCartUI();
+    }
+
+    // Фильтрация и рендер каталога
+    function filterProducts() {
+        let filtered = products.filter(p => p.price <= maxPrice);
+        if(activeCategory !== "all") {
+            filtered = filtered.filter(p => p.category === activeCategory);
+        }
+        renderCatalog(filtered);
+    }
+
+    function renderCatalog(productsArray) {
+        if(!catalogGrid) return;
+        if(productsArray.length === 0) {
+            catalogGrid.innerHTML = `<div style="grid-column:1/-1; text-align:center;">Нет товаров по выбранным критериям</div>`;
+            return;
+        }
+        catalogGrid.innerHTML = "";
+        productsArray.forEach(prod => {
+            const card = document.createElement("div");
+            card.className = "product-card";
+            card.dataset.id = prod.id;
+            card.innerHTML = `
+                <img class="product-img" src="${prod.image}" alt="${prod.name}" loading="lazy">
+                <div class="product-info">
+                    <div class="product-title">${prod.name}</div>
+                    <div class="product-price">$${prod.price.toFixed(2)}</div>
+                    <button class="btn-cart" data-id="${prod.id}" data-quickadd="true"><i class="fas fa-shopping-cart"></i> В корзину</button>
+                </div>
+            `;
+            catalogGrid.appendChild(card);
+        });
+    }
+
+    // Открыть модалку с товаром
+    function openModal(productId) {
+        const product = products.find(p => p.id == productId);
+        if(!product) return;
+        currentModalProduct = product;
+        document.getElementById("modalImg").src = product.image;
+        document.getElementById("modalTitle").innerText = product.name;
+        document.getElementById("modalDesc").innerText = product.description;
+        document.getElementById("modalPrice").innerHTML = `$${product.price.toFixed(2)}`;
+        const sizeSelect = document.getElementById("modalSize");
+        sizeSelect.innerHTML = "";
+        product.sizes.forEach(sz => {
+            const opt = document.createElement("option");
+            opt.value = sz;
+            opt.textContent = sz;
+            sizeSelect.appendChild(opt);
+        });
+        document.getElementById("modalQty").value = 1;
+        modalOverlay.style.display = "flex";
+    }
+
+    function closeModal() {
+        modalOverlay.style.display = "none";
+    }
+
+    // Инициализация фильтров
+    function initFilters() {
+        filterBtns.forEach(btn => {
+            btn.addEventListener("click", () => {
+                filterBtns.forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                activeCategory = btn.dataset.cat;
+                filterProducts();
+            });
+        });
+        priceRange.addEventListener("input", (e) => {
+            maxPrice = parseInt(e.target.value);
+            priceValueSpan.innerText = maxPrice;
+            filterProducts();
+        });
+    }
+
+    // Открытие корзины
+    function openCartDrawer() {
+        cartDrawerOverlay.classList.add("active");
+    }
+    function closeCartDrawer() {
+        cartDrawerOverlay.classList.remove("active");
+    }
+
+    // событие клика по каталогу (делегирование)
+    function handleCatalogClick(e) {
+        let target = e.target;
+        const quickBtn = target.closest(".btn-cart");
+        if(quickBtn && quickBtn.dataset.quickadd) {
+            e.stopPropagation();
+            const productId = parseInt(quickBtn.dataset.id);
+            const product = products.find(p => p.id === productId);
+            if(product) {
+                let defaultSize = product.sizes.includes("M") ? "M" : product.sizes[0];
+                addToCart(product, defaultSize, 1);
+            }
+            return;
+        }
+        const card = target.closest(".product-card");
+        if(card && card.dataset.id) {
+            openModal(parseInt(card.dataset.id));
+        }
+    }
+
+    // подписка на новости
+    const newsletterForm = document.getElementById("newsletterForm");
+    if(newsletterForm) {
+        newsletterForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const emailInput = document.getElementById("newsEmail");
+            const email = emailInput.value.trim();
+            if(email.includes("@") && email.includes(".")) {
+                alert("Спасибо за подписку! Будьте в курсе новинок.");
+                emailInput.value = "";
+            } else {
+                alert("Введите корректный email адрес.");
+            }
+        });
+    }
+
+    // Оформление заказа
+    checkoutBtn.addEventListener("click", () => {
+        if(cart.length === 0) {
+            alert("Корзина пуста. Добавьте товары.");
+            return;
+        }
+        alert("Заказ оформлен! Спасибо за доверие. Наш менеджер свяжется с вами.");
+        cart = [];
+        updateCartUI();
+        closeCartDrawer();
+    });
+
+    // Модалка добавление
+    modalAddBtn.addEventListener("click", () => {
+        if(currentModalProduct) {
+            const size = document.getElementById("modalSize").value;
+            let qty = parseInt(document.getElementById("modalQty").value);
+            if(isNaN(qty) || qty < 1) qty = 1;
+            addToCart(currentModalProduct, size, qty);
+            closeModal();
+        }
+    });
+
+    // Закрытие модалки по overlay и крестику
+    modalOverlay.addEventListener("click", (e) => {
+        if(e.target === modalOverlay) closeModal();
+    });
+    closeModalBtn.addEventListener("click", closeModal);
+
+    // Корзина открыть/закрыть
+    cartIcon.addEventListener("click", openCartDrawer);
+    closeCartBtn.addEventListener("click", closeCartDrawer);
+    cartDrawerOverlay.addEventListener("click", (e) => {
+        if(e.target === cartDrawerOverlay) closeCartDrawer();
+    });
+
+    // Скролл к каталогу
+    document.getElementById("scrollToCatalog").addEventListener("click", () => {
+        document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+    });
+
+    // Инициализация приложения
+    function init() {
+        loadCart();
+        initFilters();
+        filterProducts(); // первичный рендер
+        catalogGrid.addEventListener("click", handleCatalogClick);
+    }
+    init();
+</script>
+</body>
+</html>
